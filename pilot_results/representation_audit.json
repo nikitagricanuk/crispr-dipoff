@@ -1,0 +1,11 @@
+{
+  "cross_fold_OR_representation_overlap_train_test": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "minimum_guide_spacer_hamming_distance": 7,
+  "note": "Exact guide separation does not establish independence of all biological contexts."
+}

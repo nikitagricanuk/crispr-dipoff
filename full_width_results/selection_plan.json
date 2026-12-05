@@ -1,0 +1,57 @@
+{
+  "0": {
+    "winner": "focal_loss",
+    "compact_validation_scores": {
+      "baseline": 0.23055998342900016,
+      "final_state": 0.22864694630710414,
+      "ordered_encoding": 0.021392084456178757,
+      "mismatch_feature": 0.22512241157608615,
+      "attention": 0.23264186381462335,
+      "focal_loss": 0.232813850498128
+    }
+  },
+  "1": {
+    "winner": "mismatch_feature",
+    "compact_validation_scores": {
+      "baseline": 0.3173975838271495,
+      "final_state": 0.30796199412376857,
+      "ordered_encoding": 0.0374840623470834,
+      "mismatch_feature": 0.3252264315928175,
+      "attention": 0.254091983088103,
+      "focal_loss": 0.3179977389359963
+    }
+  },
+  "2": {
+    "winner": "mismatch_feature",
+    "compact_validation_scores": {
+      "baseline": 0.27654862116750445,
+      "final_state": 0.2700153138221847,
+      "ordered_encoding": 0.04621246969963846,
+      "mismatch_feature": 0.3483449008002726,
+      "attention": 0.2926340248465758,
+      "focal_loss": 0.2767667663365467
+    }
+  },
+  "3": {
+    "winner": "final_state",
+    "compact_validation_scores": {
+      "baseline": 0.37558853763039174,
+      "final_state": 0.4539126030644629,
+      "ordered_encoding": 0.07157473463163609,
+      "mismatch_feature": 0.36084364873627495,
+      "attention": 0.3817338039757414,
+      "focal_loss": 0.38066187508074467
+    }
+  },
+  "4": {
+    "winner": "final_state",
+    "compact_validation_scores": {
+      "baseline": 0.3380594098048058,
+      "final_state": 0.4471336236897403,
+      "ordered_encoding": 0.03459242992789594,
+      "mismatch_feature": 0.40169104500694064,
+      "attention": 0.3768302654461217,
+      "focal_loss": 0.3556534959940391
+    }
+  }
+}

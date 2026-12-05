@@ -1,0 +1,20 @@
+[
+  {
+    "variant": "mismatch_feature",
+    "rows": 64,
+    "maximum_probability_difference": 0.0,
+    "label_disagreements": 0
+  },
+  {
+    "variant": "attention",
+    "rows": 64,
+    "maximum_probability_difference": 0.0,
+    "label_disagreements": 0
+  },
+  {
+    "variant": "focal_loss",
+    "rows": 64,
+    "maximum_probability_difference": 0.0,
+    "label_disagreements": 0
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "epochs": 12,
+  "batch_size": 256,
+  "seeds": [
+    12345,
+    23456,
+    34567
+  ],
+  "folds": 5,
+  "device": "mps",
+  "torch": "2.15.0",
+  "baseline_hidden_size": 512,
+  "baseline": {
+    "optimizer": "Adam",
+    "lr": 0.0001,
+    "ratio": 1,
+    "loss": "cross_entropy"
+  },
+  "bundle": {
+    "cnn_channels": 32,
+    "lstm_hidden_size": 64,
+    "dropout": 0.2,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "target_negative_ratio": 5,
+    "focal_gamma": 2,
+    "focal_alpha": 0.75,
+    "gradient_clip": 5,
+    "scheduler": "ReduceLROnPlateau on validation AP, factor .5, patience 3"
+  },
+  "matching": "Same cleaned rows, outer/validation folds, seeds, epochs, updates and batch sizes; class ratio is part of the bundle intervention.",
+  "selection": "Both use maximum pooled validation AP; thresholds maximize pooled validation F1.",
+  "differences_from_archive": "No tiny 1024-row epochs or early stopping; common 12-epoch exposure and AP checkpoint/scheduler objective replace the archived F1-driven loop. Independent reimplementation, not an exact rerun of its archived split."
+}

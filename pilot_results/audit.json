@@ -1,0 +1,15 @@
+{
+  "raw_rows": 153233,
+  "unique_pairs": 73419,
+  "duplicate_extra_rows": 79814,
+  "conflicting_pairs": 7,
+  "excluded_conflicting_rows": 14,
+  "clean_rows": 73412,
+  "clean_positives": 619,
+  "guides": 29,
+  "random_split_test_rows": 30647,
+  "random_split_overlap": 17346,
+  "random_split_overlap_fraction": 0.5659934088165236,
+  "random_split_positive_overlap": 8,
+  "raw_sha256": "ada0f67c463f7a6f133d33c867a01f37341e4e6728ea59b95136a99ea9379048"
+}

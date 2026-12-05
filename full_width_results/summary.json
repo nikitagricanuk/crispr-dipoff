@@ -1,0 +1,73 @@
+{
+  "config": {
+    "data": "RNN Experiments/Data/Sequence/all_off_target.csv",
+    "output": "full_width_results",
+    "device": "mps",
+    "hidden_size": 512,
+    "epochs": 12,
+    "batch_size": 256,
+    "lr": 0.0001,
+    "seeds": [
+      12345
+    ],
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "platform": "macOS-27.0-arm64-arm-64bit-Mach-O"
+  },
+  "variants": [
+    "baseline",
+    "selected"
+  ],
+  "comparisons": [
+    {
+      "variant": "selected",
+      "metric": "ap",
+      "baseline_metric": "ap",
+      "baseline_mean": 0.5069808808887424,
+      "candidate_mean": 0.5164657501615901,
+      "delta": 0.00948486927284767,
+      "ci95": [
+        -0.08426686764253503,
+        0.08871981562332651
+      ],
+      "p_two_sided": 0.8493015069849301,
+      "p_fold_block_sensitivity": 0.9375,
+      "guides_improved": 19,
+      "guides_worse": 10,
+      "guides": 29,
+      "p_holm": 0.8493015069849301,
+      "guide_test_significant_improvement": false
+    }
+  ],
+  "macro_scores": {
+    "baseline": {
+      "ap": 0.5069808808887424,
+      "f1_default": 0.19918852884283283,
+      "f1_tuned": 0.293052024962995
+    },
+    "selected": {
+      "ap": 0.5164657501615901,
+      "f1_default": 0.2500782429090771,
+      "f1_tuned": 0.29566869019527764
+    }
+  },
+  "pooled_scores": {
+    "baseline": {
+      "ap": 0.291237812930268,
+      "pr_auc": 0.2903659109516198,
+      "f1_default": 0.18761518614080352,
+      "f1_tuned": 0.33848220282068503
+    },
+    "selected": {
+      "ap": 0.211359036318305,
+      "pr_auc": 0.21055636722630872,
+      "f1_default": 0.20407239819004525,
+      "f1_tuned": 0.27478042659974905
+    }
+  },
+  "timed_fit_seconds": 759.5777375393081,
+  "timed_fits": 10,
+  "timing_note": "One fit was paused for the full-width benchmark; exclude its duration from timing totals. Predictions and metrics remain usable.",
+  "fits": 10,
+  "inference": "Exploratory paired guide-level bootstrap and sign-flip test, conditional on these folds and seeds; overlapping training sets are not independent. No independent-dataset confirmation."
+}

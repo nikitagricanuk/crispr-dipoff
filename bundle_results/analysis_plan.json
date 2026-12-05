@@ -1,0 +1,9 @@
+{
+  "primary": "Mean per-guide AP difference, seeds averaged within each of 29 guides",
+  "baseline": "512 hidden units per direction; original OR encoding and last readout",
+  "bundle": "7-channel CNN32-BiLSTM64-MLP attention, alpha .75 gamma 2 focal, 5:1 target class ratio, AdamW lr .001 decay .0001, clipping5, validation-AP plateau scheduler",
+  "matching": "Same data, folds, seeds, 12 epochs, optimizer-step counts and per-step batch sizes; class ratio and training recipe intentionally differ",
+  "inference": "20000 paired guide bootstrap draws, 100000 two-sided sign flips; expand global Holm family from 7 to 8. Whole-test-fold block sensitivity reported.",
+  "secondary": "Mean per-seed pooled AP, PR-AUC, AUROC, F1, precision, recall and accuracy; descriptive 3-seed ensembles. Paired guide-cluster interval on ensemble pooled PR-AUC with 2000 draws.",
+  "caveats": "Exploratory reused dataset; tests compare whole recipes, not attention/focal interactions in isolation. Common AP checkpoint and scheduler objective and full exposure differ from archive."
+}

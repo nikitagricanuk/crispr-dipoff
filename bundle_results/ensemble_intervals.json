@@ -1,0 +1,26 @@
+{
+  "comparisons": [
+    {
+      "metric": "pooled AP",
+      "baseline": 0.29046429849737315,
+      "bundle": 0.3870665469345949,
+      "delta": 0.09660224843722176,
+      "ci95": [
+        3.561055894304759e-05,
+        0.20884592040035937
+      ]
+    },
+    {
+      "metric": "pooled trapezoidal PR-AUC",
+      "baseline": 0.2896197232701503,
+      "bundle": 0.38633165486378684,
+      "delta": 0.09671193159363656,
+      "ci95": [
+        7.782390414438914e-06,
+        0.20961812076156117
+      ]
+    }
+  ],
+  "cluster_resamples": 2000,
+  "note": "Secondary, unadjusted guide-cluster intervals on matched three-seed ensembles; not primary tests and no model refitting."
+}

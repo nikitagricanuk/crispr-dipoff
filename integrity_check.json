@@ -1,0 +1,13 @@
+{
+  "checked_prediction_files": 100,
+  "source_rows": 73412,
+  "passed": true,
+  "checks": [
+    "row identity",
+    "held-out fold identity",
+    "labels and guides",
+    "finite scores",
+    "default and validation thresholds",
+    "validation-selected epoch"
+  ]
+}

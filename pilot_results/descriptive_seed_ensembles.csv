@@ -1,0 +1,7 @@
+variant,seed_ensemble_pooled_ap,seed_ensemble_pr_auc,note
+baseline,0.2875445544263231,0.2867105664743486,Post-hoc descriptive three-seed average; not comparable to the archived three-fold ensemble on different test guides.
+final_state,0.27036194836561817,0.26952726933229965,Post-hoc descriptive three-seed average; not comparable to the archived three-fold ensemble on different test guides.
+ordered_encoding,0.014414454478043275,0.014328255159434741,Post-hoc descriptive three-seed average; not comparable to the archived three-fold ensemble on different test guides.
+mismatch_feature,0.29885862907260535,0.29807740985304015,Post-hoc descriptive three-seed average; not comparable to the archived three-fold ensemble on different test guides.
+attention,0.3122448014964068,0.3114769666094793,Post-hoc descriptive three-seed average; not comparable to the archived three-fold ensemble on different test guides.
+focal_loss,0.27069981525790393,0.2699100725942445,Post-hoc descriptive three-seed average; not comparable to the archived three-fold ensemble on different test guides.

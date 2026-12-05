@@ -1,0 +1,218 @@
+{
+  "config": {
+    "data": "RNN Experiments/Data/Sequence/all_off_target.csv",
+    "output": "pilot_results",
+    "device": "mps",
+    "hidden_size": 128,
+    "epochs": 12,
+    "batch_size": 256,
+    "lr": 0.0001,
+    "seeds": [
+      12345,
+      23456,
+      34567
+    ],
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "platform": "macOS-27.0-arm64-arm-64bit-Mach-O"
+  },
+  "variants": [
+    "baseline",
+    "final_state",
+    "ordered_encoding",
+    "mismatch_feature",
+    "attention",
+    "focal_loss"
+  ],
+  "comparisons": [
+    {
+      "variant": "final_state",
+      "metric": "ap",
+      "baseline_metric": "ap",
+      "baseline_mean": 0.49118231652430233,
+      "candidate_mean": 0.5069720287765618,
+      "delta": 0.015789712252259426,
+      "ci95": [
+        -0.022451343083691032,
+        0.061482461506373175
+      ],
+      "p_two_sided": 0.5209247907520925,
+      "p_fold_block_sensitivity": 0.625,
+      "guides_improved": 13,
+      "guides_worse": 15,
+      "guides": 29,
+      "p_holm": 1.0,
+      "guide_test_significant_improvement": false
+    },
+    {
+      "variant": "ordered_encoding",
+      "metric": "ap",
+      "baseline_metric": "ap",
+      "baseline_mean": 0.49118231652430233,
+      "candidate_mean": 0.06502118844003181,
+      "delta": -0.4261611280842706,
+      "ci95": [
+        -0.5063807198970305,
+        -0.3470152808824334
+      ],
+      "p_two_sided": 9.99990000099999e-06,
+      "p_fold_block_sensitivity": 0.0625,
+      "guides_improved": 1,
+      "guides_worse": 28,
+      "guides": 29,
+      "p_holm": 5.999940000599994e-05,
+      "guide_test_significant_improvement": false
+    },
+    {
+      "variant": "mismatch_feature",
+      "metric": "ap",
+      "baseline_metric": "ap",
+      "baseline_mean": 0.49118231652430233,
+      "candidate_mean": 0.5118429416562299,
+      "delta": 0.020660625131927502,
+      "ci95": [
+        -0.0019337017904586082,
+        0.04437431675684324
+      ],
+      "p_two_sided": 0.0966490335096649,
+      "p_fold_block_sensitivity": 0.0625,
+      "guides_improved": 13,
+      "guides_worse": 15,
+      "guides": 29,
+      "p_holm": 0.2899471005289947,
+      "guide_test_significant_improvement": false
+    },
+    {
+      "variant": "attention",
+      "metric": "ap",
+      "baseline_metric": "ap",
+      "baseline_mean": 0.49118231652430233,
+      "candidate_mean": 0.49586168867677477,
+      "delta": 0.0046793721524724325,
+      "ci95": [
+        -0.03973182279150956,
+        0.0515821856284131
+      ],
+      "p_two_sided": 0.8462415375846242,
+      "p_fold_block_sensitivity": 0.8125,
+      "guides_improved": 15,
+      "guides_worse": 14,
+      "guides": 29,
+      "p_holm": 1.0,
+      "guide_test_significant_improvement": false
+    },
+    {
+      "variant": "focal_loss",
+      "metric": "ap",
+      "baseline_metric": "ap",
+      "baseline_mean": 0.49118231652430233,
+      "candidate_mean": 0.504531757360052,
+      "delta": 0.013349440835749694,
+      "ci95": [
+        0.0003077488277897,
+        0.027637500571046424
+      ],
+      "p_two_sided": 0.06518934810651894,
+      "p_fold_block_sensitivity": 0.125,
+      "guides_improved": 17,
+      "guides_worse": 11,
+      "guides": 29,
+      "p_holm": 0.26075739242607576,
+      "guide_test_significant_improvement": false
+    },
+    {
+      "variant": "baseline",
+      "metric": "f1_tuned",
+      "baseline_metric": "f1_default",
+      "baseline_mean": 0.21382445206114215,
+      "candidate_mean": 0.29961816875939595,
+      "delta": 0.08579371669825378,
+      "ci95": [
+        0.004758322633801649,
+        0.16367127308430968
+      ],
+      "p_two_sided": 0.04586954130458695,
+      "p_fold_block_sensitivity": 0.25,
+      "guides_improved": 21,
+      "guides_worse": 8,
+      "guides": 29,
+      "p_holm": 0.22934770652293476,
+      "guide_test_significant_improvement": false
+    }
+  ],
+  "macro_scores": {
+    "attention": {
+      "ap": 0.4958616886767749,
+      "f1_default": 0.1577636578676664,
+      "f1_tuned": 0.3183461296899745
+    },
+    "baseline": {
+      "ap": 0.49118231652430233,
+      "f1_default": 0.21382445206114215,
+      "f1_tuned": 0.29961816875939595
+    },
+    "final_state": {
+      "ap": 0.5069720287765619,
+      "f1_default": 0.19438246384417857,
+      "f1_tuned": 0.3154699375545364
+    },
+    "focal_loss": {
+      "ap": 0.5045317573600521,
+      "f1_default": 0.18866557404450546,
+      "f1_tuned": 0.29610428740934575
+    },
+    "mismatch_feature": {
+      "ap": 0.5118429416562299,
+      "f1_default": 0.19706440728682562,
+      "f1_tuned": 0.3513402306631897
+    },
+    "ordered_encoding": {
+      "ap": 0.06502118844003181,
+      "f1_default": 0.0430880686310796,
+      "f1_tuned": 0.018155410111691042
+    }
+  },
+  "pooled_scores": {
+    "attention": {
+      "ap": 0.27253679025751637,
+      "pr_auc": 0.2717068432371382,
+      "f1_default": 0.12312173348534794,
+      "f1_tuned": 0.2699216797571398
+    },
+    "baseline": {
+      "ap": 0.27758444921221104,
+      "pr_auc": 0.2768164947254647,
+      "f1_default": 0.1715118625428694,
+      "f1_tuned": 0.3102402576564142
+    },
+    "final_state": {
+      "ap": 0.23502662681140726,
+      "pr_auc": 0.23423110554793616,
+      "f1_default": 0.1377745761179431,
+      "f1_tuned": 0.29152666805556054
+    },
+    "focal_loss": {
+      "ap": 0.2541227639992349,
+      "pr_auc": 0.25327821433697323,
+      "f1_default": 0.14822588054538333,
+      "f1_tuned": 0.2966822486068745
+    },
+    "mismatch_feature": {
+      "ap": 0.27486873548348173,
+      "pr_auc": 0.2740670169697162,
+      "f1_default": 0.15128158535097055,
+      "f1_tuned": 0.3351595064342061
+    },
+    "ordered_encoding": {
+      "ap": 0.014153534289434057,
+      "pr_auc": 0.014067242586189209,
+      "f1_default": 0.02447617980372485,
+      "f1_tuned": 0.022385970529600122
+    }
+  },
+  "timed_fit_seconds": 1565.8652951701079,
+  "timed_fits": 89,
+  "timing_note": "One fit was paused for the full-width benchmark; exclude its duration from timing totals. Predictions and metrics remain usable.",
+  "fits": 90,
+  "inference": "Exploratory paired guide-level bootstrap and sign-flip test, conditional on these folds and seeds; overlapping training sets are not independent. No independent-dataset confirmation."
+}

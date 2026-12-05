@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "variant": "baseline",
+      "rows": 64,
+      "maximum_probability_difference": 0.0,
+      "label_disagreements": 0
+    },
+    {
+      "variant": "bundle",
+      "rows": 64,
+      "maximum_probability_difference": 0.0,
+      "label_disagreements": 0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "device": "mps",
+  "torch": "2.15.0",
+  "hidden_size": 512,
+  "train_rows": 30404,
+  "validation_rows": 17406,
+  "one_epoch_including_validation": [
+    {
+      "batch_size": 64,
+      "seconds": 7.958663249853998
+    },
+    {
+      "batch_size": 256,
+      "seconds": 4.702273042174056
+    }
+  ],
+  "note": "Single-epoch measurements, including cold-start effects; projected times are not separate completed 50-epoch runs. Full completed run is in full_width_check/result.json."
+}

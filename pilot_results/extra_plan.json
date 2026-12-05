@@ -1,0 +1,11 @@
+{
+  "variants": [
+    "mismatch_feature",
+    "attention",
+    "focal_loss"
+  ],
+  "changes": "One at a time; same folds, seeds, epochs, sampling, optimizer and learning rate",
+  "focal_gamma": 2,
+  "attention": "single linear score and softmax over sequence positions",
+  "note": "Added after reviewing the extra notebooks; results are exploratory, not fresh confirmatory tests."
+}

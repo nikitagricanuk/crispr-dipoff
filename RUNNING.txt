@@ -1,0 +1,181 @@
+MPS pilot additions
+===================
+
+The original repository in Downloads is unchanged. This copy starts from commit
+b2d0f0e672ce3ac63d2932dad26e74c4a68d7634.
+
+Use an Apple Silicon Python and the versions in requirements.txt. The environment
+used here is ../../work/venv, relative to this directory. For a fresh environment:
+
+    uv venv .venv
+    uv pip install --python .venv/bin/python -r requirements.txt
+
+Run the completed pilot exactly (45 fits; existing completed fits are reused):
+
+    .venv/bin/python experiment.py --epochs 12
+    .venv/bin/python analyze.py
+
+The additional folder motivated three further controlled variants (45 more fits):
+
+    .venv/bin/python extra_experiment.py
+    .venv/bin/python analyze.py --variants baseline final_state ordered_encoding mismatch_feature attention focal_loss
+
+This final command adjusts the six comparisons together (five AP changes and
+one threshold/F1 change). initial_summary.json retains the first batch's results.
+All additional tests were designed after reviewing the supplied attempts, so
+the expanded study remains exploratory rather than independent confirmation.
+
+For different settings, choose a new output directory. Example of a longer,
+full-width comparison (not completed as part of the short pilot):
+
+    .venv/bin/python experiment.py --hidden-size 512 --epochs 50 --batch-size 256 --output full_results
+    .venv/bin/python analyze.py full_results
+
+One full-width, 50-epoch baseline timing/capacity check:
+
+    .venv/bin/python full_check.py
+
+This uses clean_data.csv and folds.csv created by experiment.py. It evaluates
+one test fold and one seed; it does not validate the proposed changes at full width.
+Batch size 256 differs from the paper's 64. Training uses balanced batches.
+
+Inference using the released model, retaining its original last-output summary:
+
+    .venv/bin/python predict.py 'Sample Input/sample_input.csv' predictions.csv
+
+Inference using a saved ablation checkpoint:
+
+    .venv/bin/python predict.py 'Sample Input/sample_input.csv' predictions.csv --weights pilot_results/final_state_seed12345_fold0.pth
+
+These are fold-specific research models, not a final model refitted on all data.
+Each checkpoint contains its architecture settings and validation-selected threshold.
+The full_width_check/baseline.pth checkpoint is the validation-selected checkpoint,
+not necessarily the final epoch's weights.
+
+Checks:
+
+    .venv/bin/python -m unittest -v test_model.py
+
+Files
+-----
+model.py: checkpoint-compatible LSTM, original/final state summaries, OR/ordered encoding.
+experiment.py: deduplication, conflict removal, guide-held-out folds, matched ablations.
+analyze.py: guide-level paired effects, bootstrap intervals, sign-flip tests, Holm correction.
+extra_experiment.py: independent mismatch-feature, attention-readout and focal-loss ablations.
+predict.py: portable MPS inference without Colab paths.
+full_check.py: reproducible single-fold full-width run.
+pilot_results: data audit, exact folds, predictions, histories, checkpoints, summary statistics.
+full_width_check: 512-unit, 50-epoch baseline check and checkpoint.
+inference_check.json: comparison with the authors' supplied output on MPS.
+
+MPS details
+-----------
+All training runs explicitly require MPS. No CPU fallback is enabled. Encoding
+produces float32 once and keeps the working tensors on MPS. Sampling uses small
+CPU index arrays; the LSTM, loss, backpropagation and optimizer use the GPU.
+Zero states are allocated by the LSTM on its input's device. No per-step .item()
+or per-row tensor construction is used. Checkpoint selection uses validation AP.
+
+Interpretation
+--------------
+The primary ablation metric is equally weighted mean per-guide AP. This differs
+from the paper's pooled trapezoidal PR-AUC. Both pooled AP and trapezoidal PR-AUC
+are also saved. Results on deduplicated, unseen-guide folds cannot be directly
+compared with the paper's random-row test score.
+
+Thresholds maximize pooled validation F1. Test performance is reported as both
+pooled F1 and equally weighted per-guide F1; these objectives are not identical.
+
+Three random seeds are averaged within each of 29 guides before the paired
+statistical comparisons. Tests are exploratory: models share training folds, and
+guides are not a new external dataset. A small adjusted p-value would be pilot
+evidence under the test assumptions, not proof of deployment generalization.
+An exact whole-test-fold sign-flip sensitivity check is also saved. Its five
+blocks allow only 32 assignments and a minimum two-sided p-value of 0.0625.
+
+Notebook changes are limited to MPS device selection, a tuple-return typo,
+returning the tournament winner, and forwarding model_type in GA generations.
+Original saved notebook outputs are historical and were not regenerated.
+The GA fixes have regression evidence; the full GA search was not rerun.
+
+Additional ideas review
+-----------------------
+additional_attempts_review.json records the sources, concerns and selected ideas.
+The supplied notebooks were read, not executed or copied. Their tables use the
+same raw data (byte hashes differ, parsed tables are equal). Their CNN-attention
+comparison changes many components together, so it cannot identify causal
+contributions. A reference epoch there uses only 1,024 sampled rows. The six-guide
+test was previously used; its stored result is not fresh independent replication.
+Our small attention readout is a single learned linear score over LSTM outputs;
+it is not a reimplementation of the entire CNN/attention/training bundle.
+
+Full-width validation-selection check (additional authorized budget)
+------------------------------------------------------------------
+After the 90 compact fits finish:
+
+    .venv/bin/python confirm_width.py
+    .venv/bin/python analyze.py full_width_results --variants baseline selected --no-threshold-test
+    .venv/bin/python pooled_interval.py
+
+This chooses a variant independently inside each outer fold from that fold's
+compact validation histories (averaged over seeds). Both selected and baseline
+models are then trained from scratch at hidden size 512, 12 epochs, batch 256,
+learning rate 0.0001, seed 12345. This is a check of a selection procedure with
+one full-width seed, not a fixed-architecture three-seed confirmation. It is
+separate from the 50-epoch baseline timing diagnostic. selection_plan.json
+records the frozen choices. The secondary pooled PR-AUC interval resamples
+whole paired guide clusters 2,000 times, conditional on fitted models.
+
+The final report's results-overview.json additionally applies one global Holm
+correction to all seven comparisons, rather than reporting only the separate
+within-stage adjustments in the two summary.json files.
+
+Final combined statistics and descriptive seed ensembles:
+
+    .venv/bin/python summarize.py
+
+This writes results-overview.json beside this project directory.
+
+Executed results notebook
+-------------------------
+Model improvements.ipynb starts with the base architecture and baseline metrics,
+then gives each change its own explanation, code, metrics, intervals and tests.
+It includes the failed experiments, MPS changes, GA fixes, complete 512-unit
+selection check and the comparison with the archived mixed model.
+
+Install the optional notebook dependencies:
+
+    uv pip install --python .venv/bin/python -r requirements-notebook.txt
+
+Open the notebook in Jupyter or VS Code and select that Python environment.
+Run All recalculates the analysis and plots from saved predictions. It does not
+retrain the 101 models. All training rerun switches are False by default.
+The optional single-fit cell trains on MPS and does not overwrite the study.
+
+Full CNN-attention-focal bundle follow-up
+---------------------------------------
+The existing Model improvements.ipynb is updated with the complete comparison.
+This folder now holds its supporting scripts and saved results, so analysis
+requires no other project folder. results-overview.json is stored locally.
+
+    .venv/bin/python bundle_experiment.py
+    .venv/bin/python bundle_analysis.py
+
+The baseline has 512 units. Both recipes use five guide-disjoint folds, three
+seeds, 12 epochs, identical batch sizes, optimizer-step counts and total sampled
+example counts. The bundle keeps its target 5:1 class ratio, AdamW, focal alpha
+0.75/gamma 2 and other recipe ingredients. Checkpoint/scheduler selection uses
+validation AP and thresholds use validation F1. The archived tiny epochs and
+F1-driven early stopping are not reproduced. This tests a clean common-exposure
+implementation, not an exact rerun of the archived split.
+Five identical baseline fits are reused. There are 30 matched evaluations and
+25 new training fits. Existing completed results are reused on rerun.
+The primary paired guide-AP test is added to the seven previous tests for one
+global Holm correction over eight tests. Ensemble AP and PR-AUC intervals are
+secondary and explicitly unadjusted. Old reports are preserved as historical.
+
+Inference for a saved bundle or baseline checkpoint from this follow-up:
+
+    .venv/bin/python bundle_predict.py input.csv predictions.csv --weights bundle_results/bundle_seed12345_fold0.pth
+
+CSV input uses sgRNA and targetDNA columns. All training and inference use MPS.

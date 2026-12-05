@@ -1,0 +1,120 @@
+{
+  "config": {
+    "data": "RNN Experiments/Data/Sequence/all_off_target.csv",
+    "output": "pilot_results",
+    "device": "mps",
+    "hidden_size": 128,
+    "epochs": 12,
+    "batch_size": 256,
+    "lr": 0.0001,
+    "seeds": [
+      12345,
+      23456,
+      34567
+    ],
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "platform": "macOS-27.0-arm64-arm-64bit-Mach-O"
+  },
+  "comparisons": [
+    {
+      "variant": "final_state",
+      "metric": "ap",
+      "baseline_metric": "ap",
+      "baseline_mean": 0.49118231652430233,
+      "candidate_mean": 0.5069720287765618,
+      "delta": 0.015789712252259426,
+      "ci95": [
+        -0.022451343083691032,
+        0.061482461506373175
+      ],
+      "p_two_sided": 0.5209247907520925,
+      "p_fold_block_sensitivity": 0.625,
+      "guides_improved": 13,
+      "guides_worse": 15,
+      "guides": 29,
+      "p_holm": 0.5209247907520925,
+      "guide_test_significant_improvement": false
+    },
+    {
+      "variant": "ordered_encoding",
+      "metric": "ap",
+      "baseline_metric": "ap",
+      "baseline_mean": 0.49118231652430233,
+      "candidate_mean": 0.06502118844003181,
+      "delta": -0.4261611280842706,
+      "ci95": [
+        -0.5063807198970305,
+        -0.3470152808824334
+      ],
+      "p_two_sided": 9.99990000099999e-06,
+      "p_fold_block_sensitivity": 0.0625,
+      "guides_improved": 1,
+      "guides_worse": 28,
+      "guides": 29,
+      "p_holm": 2.999970000299997e-05,
+      "guide_test_significant_improvement": false
+    },
+    {
+      "variant": "baseline",
+      "metric": "f1_tuned",
+      "baseline_metric": "f1_default",
+      "baseline_mean": 0.21382445206114215,
+      "candidate_mean": 0.29961816875939595,
+      "delta": 0.08579371669825378,
+      "ci95": [
+        0.004402660755872188,
+        0.16280277685724495
+      ],
+      "p_two_sided": 0.046209537904620956,
+      "p_fold_block_sensitivity": 0.25,
+      "guides_improved": 21,
+      "guides_worse": 8,
+      "guides": 29,
+      "p_holm": 0.09241907580924191,
+      "guide_test_significant_improvement": false
+    }
+  ],
+  "macro_scores": {
+    "baseline": {
+      "ap": 0.49118231652430233,
+      "f1_default": 0.21382445206114215,
+      "f1_tuned": 0.29961816875939595
+    },
+    "final_state": {
+      "ap": 0.5069720287765619,
+      "f1_default": 0.19438246384417857,
+      "f1_tuned": 0.3154699375545364
+    },
+    "ordered_encoding": {
+      "ap": 0.06502118844003181,
+      "f1_default": 0.0430880686310796,
+      "f1_tuned": 0.018155410111691042
+    }
+  },
+  "pooled_scores": {
+    "baseline": {
+      "ap": 0.27758444921221104,
+      "pr_auc": 0.2768164947254647,
+      "f1_default": 0.1715118625428694,
+      "f1_tuned": 0.3102402576564142
+    },
+    "final_state": {
+      "ap": 0.23502662681140726,
+      "pr_auc": 0.23423110554793616,
+      "f1_default": 0.1377745761179431,
+      "f1_tuned": 0.29152666805556054
+    },
+    "ordered_encoding": {
+      "ap": 0.014153534289434057,
+      "pr_auc": 0.014067242586189209,
+      "f1_default": 0.02447617980372485,
+      "f1_tuned": 0.022385970529600122
+    }
+  },
+  "timed_fit_seconds": 756.4587929591071,
+  "timed_fits": 44,
+  "timing_note": "One fit was paused for the full-width benchmark; exclude its duration from timing totals. Predictions and metrics remain usable.",
+  "fits": 45,
+  "inference": "Exploratory paired guide-level bootstrap and sign-flip test, conditional on these folds and seeds; overlapping training sets are not independent. No independent-dataset confirmation."
+}

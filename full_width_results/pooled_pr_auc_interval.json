@@ -1,0 +1,13 @@
+{
+  "metric": "pooled trapezoidal PR-AUC",
+  "baseline": 0.2903659109516198,
+  "selected": 0.21055636722630872,
+  "delta": -0.07980954372531107,
+  "ci95": [
+    -0.12651579741131888,
+    0.010561262348147272
+  ],
+  "cluster_resamples": 2000,
+  "units": "29 guide clusters; resample the same guides for both models",
+  "note": "Secondary unadjusted interval; conditions on fitted models, folds and one full-width seed. No model refitting in the bootstrap. Overlapping training folds remain a limitation."
+}

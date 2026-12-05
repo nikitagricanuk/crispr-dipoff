@@ -1,0 +1,53 @@
+{
+  "source_directory": "/Users/nikitagricanuk/Documents/Education/University/NNs/RNN Experiments",
+  "read_only": true,
+  "raw_table_equal_to_downloaded_repository": true,
+  "byte_hash_differs_but_pandas_tables_equal": true,
+  "reference_rows_per_epoch": 1024,
+  "reference_50_epochs_rows": 51200,
+  "bundled_changes": [
+    "CNN",
+    "attention",
+    "mismatch/PAM/position features",
+    "focal loss",
+    "sampling ratio",
+    "optimizer",
+    "learning rate",
+    "dropout",
+    "width",
+    "training horizon"
+  ],
+  "archive_ensemble_AP": {
+    "baseline": 0.2166,
+    "cnn_attention": 0.333423,
+    "genetic_LSTM": 0.080834,
+    "genetic_RNN_winner": 0.531062
+  },
+  "archive_CNN_minus_baseline_CI95": [
+    -0.013759,
+    0.29626
+  ],
+  "archive_RNN_minus_baseline_CI95": [
+    0.0218,
+    0.505392
+  ],
+  "limitations": [
+    "Small, previously used fixed held-out guide set",
+    "Ensembling and many hyperparameters differ",
+    "Epoch labels conceal different exposure and update budgets",
+    "Results motivate hypotheses but are not independent confirmation"
+  ],
+  "new_tests": [
+    "Explicit mismatch flag added to original OR encoding",
+    "Single linear attention readout over original LSTM outputs",
+    "Focal loss gamma 2 without changing balancing, optimizer, learning rate or head"
+  ],
+  "not_retested": [
+    "Full CNN-BiLSTM bundle",
+    "18-parameter genetic versus random search",
+    "Vanilla RNN winner full configuration",
+    "PAM and position features separately",
+    "Changed class sampling ratio or optimizer"
+  ],
+  "reason_for_scope": "Short pilot; isolate three low-complexity hypotheses rather than reproduce a broad coupled search"
+}
